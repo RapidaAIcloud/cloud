@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapida Voice AI Platform | Google Cloud Solution</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4285F4;
+            --primary-dark: #3367D6;
+            --secondary: #34A853;
+            --accent: #EA4335;
+            --warning: #FBBC05;
+            --light: #FFFFFF;
+            --light-transparent: rgba(255, 255, 255, 0.85);
+            --light-glass: rgba(255, 255, 255, 0.75);
+            --dark: #202124;
+            --gray: #5F6368;
+            --gray-light: #F8F9FA;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --radius: 16px;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(66, 133, 244, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(52, 168, 83, 0.03) 0%, transparent 20%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background-color: var(--light-transparent);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 28px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 32px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.25);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(66, 133, 244, 0.35);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gray-light);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--primary-dark);
+        }
+
+        .badge i {
+            color: var(--warning);
+        }
+
+        /* Glass Cards */
+        .glass-card {
+            background: var(--light-glass);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius);
+            padding: 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .card-icon.blue {
+            background: linear-gradient(135deg, var(--primary), #5C9DFF);
+        }
+
+        .card-icon.green {
+            background: linear-gradient(135deg, var(--secondary), #5CD85A);
+        }
+
+        .card-icon.red {
+            background: linear-gradient(135deg, var(--accent), #FF6B6B);
+        }
+
+        .card-icon.yellow {
+            background: linear-gradient(135deg, var(--warning), #FFD166);
+        }
+
+        .glass-card h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: var(--dark);
+        }
+
+        .glass-card p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 20px;
+        }
+
+        .tag {
+            background: rgba(66, 133, 244, 0.1);
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .section-header p {
+            font-size: 18px;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        /* Solution Section */
+        .solution-highlight {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.05), rgba(52, 168, 83, 0.05));
+            padding: 24px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+        }
+
+        .solution-highlight i {
+            font-size: 40px;
+            color: var(--primary);
+        }
+
+        /* Google Cloud Products */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 20px;
+            background: var(--light-glass);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            background: var(--primary);
+        }
+
+        /* Stats */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: var(--radius);
+            background: var(--light-glass);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 16px;
+            color: var(--gray);
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, rgba(66, 133, 244, 0.03), rgba(52, 168, 83, 0.03));
+            border-radius: var(--radius);
+            margin: 80px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            margin-bottom: 24px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h4 {
+            font-size: 18px;
+            margin-bottom: 24px;
+            color: white;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #B0B7C3;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #B0B7C3;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 40px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .section-header h2 {
+                font-size: 28px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-microphone-alt logo-icon"></i>
+                <div>Rapida<span>.ai</span></div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#solution">Solution</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#integration">Google Cloud</a></li>
+                    <li><a href="#industries">Industries</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="cta-button" onclick="scrollToContact()">Get Started</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="badge">
+                <i class="fas fa-certificate"></i>
+                Google Cloud Build Partner Solution
+            </div>
+            <h1 class="fade-in">Voice AI Orchestration <span>Powered by Google Cloud</span></h1>
+            <p class="fade-in">Rapida.ai takes away all complexities of Orchestration, Evaluation, Reliability and LLM Integrations so you can focus on your specific use cases without worrying about the underlying infrastructure.</p>
+            <button class="cta-button fade-in" onclick="scrollToContact()">Unlock AI Potential</button>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" id="solution">
+        <div class="container">
+            <div class="section-header">
+                <h2>Google Cloud Integrated Solution</h2>
+                <p>End-to-end voice orchestration platform built natively on Google Cloud infrastructure</p>
+            </div>
+            
+            <div class="solution-highlight fade-in">
+                <i class="fas fa-cloud"></i>
+                <div>
+                    <h3>Solution Status: <span style="color: var(--secondary);">Generally Available</span></h3>
+                    <p>Rapida Voice Orchestration Platform is fully integrated with Google Cloud's AI/ML services for production-ready voice AI deployment.</p>
+                </div>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon blue">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Voice AI Orchestration</h3>
+                    <p>Seamlessly manage voice agents across Phone, Web, WhatsApp and more with Google Cloud's Speech-to-Text and Text-to-Speech APIs.</p>
+                    <div class="card-tags">
+                        <span class="tag">Speech-to-Text API</span>
+                        <span class="tag">Text-to-Speech API</span>
+                        <span class="tag">Real-time</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <div class="card-icon green">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>LLM Integration with Vertex AI</h3>
+                    <p>Leverage Google's Vertex AI for advanced LLM inference, ensuring high-quality conversational experiences with enterprise-grade reliability.</p>
+                    <div class="card-tags">
+                        <span class="tag">Vertex AI</span>
+                        <span class="tag">LLM Inference</span>
+                        <span class="tag">Enterprise AI</span>
+                    </div>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <div class="card-icon red">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Observability & Analytics</h3>
+                    <p>Monitor performance with Cloud Monitoring, analyze logs with Cloud Logging, and optimize with per-step latency breakdown.</p>
+                    <div class="card-tags">
+                        <span class="tag">Cloud Monitoring</span>
+                        <span class="tag">Cloud Logging</span>
+                        <span class="tag">Analytics</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Platform Features</h2>
+                <p>Comprehensive voice AI capabilities built for scale and reliability</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <div class="card-icon yellow">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3>Drop-in Acceleration</h3>
+                    <p>Integrate seamlessly with your existing stack, embedding voice agents into your product experience without infrastructure changes.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <div class="card-icon blue">
+                        <i class="fas fa-broadcast-tower"></i>
+                    </div>
+                    <h3>Multi-Channel Deployment</h3>
+                    <p>Deploy agents to SIP, telephony, chat, WhatsApp, or web with no extra setup. Full channel flexibility on Google Cloud infrastructure.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <div class="card-icon green">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Debugging & Observability</h3>
+                    <p>Every action, tool call, and decision is visible with Cloud Logging integration - no black boxes, no guesswork.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <div class="card-icon red">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Production-Ready</h3>
+                    <p>Real-time voice orchestration, stable APIs, and battle-tested performance for large-scale deployments on Google Kubernetes Engine.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Cloud Integration -->
+    <section class="section" id="integration">
+        <div class="container">
+            <div class="section-header">
+                <h2>Google Cloud Integration</h2>
+                <p>Native integration with Google Cloud products for maximum performance and reliability</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: var(--primary);">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <div>
+                        <h4>Cloud Speech-to-Text</h4>
+                        <p>Real-time speech recognition</p>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: var(--secondary);">
+                        <i class="fas fa-volume-up"></i>
+                    </div>
+                    <div>
+                        <h4>Cloud Text-to-Speech</h4>
+                        <p>Natural sounding speech synthesis</p>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: var(--accent);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h4>Vertex AI</h4>
+                        <p>LLM inference and model serving</p>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: var(--warning);">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div>
+                        <h4>Google Kubernetes Engine</h4>
+                        <p>Scalable container orchestration</p>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: #8E44AD;">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div>
+                        <h4>Cloud Monitoring</h4>
+                        <p>Performance monitoring & alerts</p>
+                    </div>
+                </div>
+                
+                <div class="product-card fade-in">
+                    <div class="product-icon" style="background: #16A085;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <div>
+                        <h4>Cloud Logging</h4>
+                        <p>Centralized log management</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="section">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-card fade-in">
+                    <div class="stat-number">4.8x</div>
+                    <div class="stat-label">Faster Agent Rollout</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number">32%</div>
+                    <div class="stat-label">Reduction in Incident Resolution</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number">91%</div>
+                    <div class="stat-label">Faster Troubleshooting</div>
+                </div>
+                
+                <div class="stat-card fade-in">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Platform Uptime on GCP</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industries Section -->
+    <section class="section" id="industries">
+        <div class="container">
+            <div class="section-header">
+                <h2>Target Industries</h2>
+                <p>Voice AI solutions tailored for key vertical markets</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="glass-card fade-in">
+                    <h3><i class="fas fa-shopping-cart" style="color: var(--primary); margin-right: 10px;"></i> Retail & E-commerce</h3>
+                    <p>Customer service agents, voice ordering systems, and personalized shopping assistants.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <h3><i class="fas fa-university" style="color: var(--secondary); margin-right: 10px;"></i> Financial Services</h3>
+                    <p>Transaction systems, appointment bookings, collections agents, and fraud detection.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <h3><i class="fas fa-heartbeat" style="color: var(--accent); margin-right: 10px;"></i> Healthcare</h3>
+                    <p>Patient reminders, appointment scheduling, telemedicine assistants, and health surveys.</p>
+                </div>
+                
+                <div class="glass-card fade-in">
+                    <h3><i class="fas fa-graduation-cap" style="color: var(--warning); margin-right: 10px;"></i> Education</h3>
+                    <p>Learning assistants, enrollment support, student services, and administrative automation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+        <div class="container">
+            <h2 class="fade-in">Ready to Transform Your Voice Experience?</h2>
+            <p class="fade-in" style="max-width: 600px; margin: 0 auto 40px; font-size: 18px;">
+                Join startups, enterprises, and communication platforms using Rapida on Google Cloud.
+            </p>
+            <div class="fade-in">
+                <button class="cta-button" style="font-size: 18px; padding: 16px 40px;" onclick="contactUs()">
+                    <i class="fas fa-envelope"></i> Contact Sales
+                </button>
+                <p style="margin-top: 20px; color: var(--gray);">
+                    Or email us directly at <strong>prashant@rapidaai.tech</strong>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Rapida.ai</h4>
+                    <p style="color: #B0B7C3; margin-bottom: 20px;">
+                        Voice orchestration platform for scale in production, powered by Google Cloud.
+                    </p>
+                    <div style="display: flex; gap: 15px; font-size: 20px;">
+                        <a href="#" style="color: #B0B7C3;"><i class="fab fa-github"></i></a>
+                        <a href="#" style="color: #B0B7C3;"><i class="fab fa-twitter"></i></a>
+                        <a href="#" style="color: #B0B7C3;"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Solution</h4>
+                    <ul>
+                        <li><a href="#">Voice Orchestration</a></li>
+                        <li><a href="#">Google Cloud Integration</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Industries</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-envelope" style="margin-right: 10px;"></i> prashant@rapidaai.tech</li>
+                        <li><i class="fas fa-globe" style="margin-right: 10px;"></i> rapidaai.tech</li>
+                        <li><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Google Cloud Partner</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Rapida.ai. All rights reserved. | Google Cloud Build Partner Solution</p>
+                <p style="margin-top: 10px; font-size: 12px;">Voice orchestration platform built natively on Google Cloud</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards and sections
+        document.querySelectorAll('.glass-card, .product-card, .stat-card, .section-header, .hero h1, .hero p, .cta-button, .solution-highlight').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#')) {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        });
+
+        // Scroll to contact function
+        function scrollToContact() {
+            document.getElementById('contact').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Contact us function
+        function contactUs() {
+            window.location.href = 'mailto:prashant@rapidaai.tech?subject=Rapida.ai%20Google%20Cloud%20Solution%20Inquiry';
+        }
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.glass-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
